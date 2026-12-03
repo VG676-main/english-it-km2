@@ -18,11 +18,23 @@
     exam: null
   };
 
+  function defaultProgress() {
+    return { terms: {}, defs: {}, seen: 0, correct: 0, exams: [] };
+  }
   function load() {
+    const base = defaultProgress();
     try {
-      return JSON.parse(localStorage.getItem(STORE_KEY)) || { terms: {}, defs: {}, seen: 0, correct: 0, exams: [] };
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (!raw || typeof raw !== "object") return base;
+      return {
+        terms: raw.terms && typeof raw.terms === "object" ? raw.terms : {},
+        defs: raw.defs && typeof raw.defs === "object" ? raw.defs : {},
+        seen: Number(raw.seen) || 0,
+        correct: Number(raw.correct) || 0,
+        exams: Array.isArray(raw.exams) ? raw.exams : []
+      };
     } catch {
-      return { terms: {}, defs: {}, seen: 0, correct: 0, exams: [] };
+      return base;
     }
   }
   function save() {
@@ -137,10 +149,6 @@
       else if (mode === "home") renderHome();
     } catch (err) {
       console.error("KM2 mode error", mode, err);
-      const panel = document.getElementById("view-" + mode) || $(".panel");
-      if (panel) {
-        panel.innerHTML = '<div class="empty">Ошибка режима «' + mode + '»: ' + err.message + "</div>";
-      }
     }
   }
 
