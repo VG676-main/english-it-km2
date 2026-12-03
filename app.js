@@ -619,13 +619,15 @@
     if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
   }
 
+  window.KM2 = { setMode, renderHome, state, DATA };
   try {
     fillCategories();
     bind();
     renderStats();
+    renderHome();
     setMode("home");
   } catch (err) {
     console.error("KM2 init failed", err);
-    renderHome();
+    try { renderHome(); } catch (_) {}
   }
 })();
