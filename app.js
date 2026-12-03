@@ -9,7 +9,7 @@
     mode: "home",
     cat: "all",
     weakOnly: false,
-    queue: load(),
+    progress: load(),
     flash: { i: 0, queue: [], flipped: false },
     type: { i: 0, queue: [], revealed: false },
     defs: { i: 0, queue: [], revealed: false },
