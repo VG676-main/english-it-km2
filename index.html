@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KM2 Lex — English in IT</title>
+  <meta name="description" content="Тренажёр к КМ 2: перевод терминов, определения, ударения и симулятор контрольной English in IT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">KM2 <span>Lex</span></div>
+        <div class="brand-sub">English in IT · перевод · определения · ударение</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-learned">0</b><span>усвоено</span></div>
+        <div class="stat"><b id="stat-weak">0</b><span>слабых</span></div>
+        <div class="stat"><b id="stat-acc">0%</b><span>точность</span></div>
+        <div class="stat"><b id="stat-seen">0</b><span>ответов</span></div>
+      </div>
+    </header>
+
+    <nav class="modes" aria-label="Режимы">
+      <button class="mode-btn active" data-mode="home"><strong>Старт</strong><small>план на КР</small></button>
+      <button class="mode-btn" data-mode="flash"><strong>Карточки</strong><small>RU ↔ EN</small></button>
+      <button class="mode-btn" data-mode="type"><strong>Письмо</strong><small>напечатай EN</small></button>
+      <button class="mode-btn" data-mode="defs"><strong>Опред.</strong><small>эталон курса</small></button>
+      <button class="mode-btn" data-mode="quiz"><strong>Квиз</strong><small>выбор ответа</small></button>
+      <button class="mode-btn" data-mode="exam"><strong>КР</strong><small>8 + 4</small></button>
+    </nav>
+
+    <div class="toolbar">
+      <select id="cat-filter" aria-label="Тема"></select>
+      <button class="chip" id="weak-only">Только слабые</button>
+      <button class="chip" id="shuffle-btn">Перемешать</button>
+      <button class="chip" id="go-stress">Ударения</button>
+      <button class="chip" id="go-weak">Слабые места</button>
+    </div>
+
+    <main class="panel">
+      <section id="view-home" class="view">
+        <div class="home-grid" id="home-summary"></div>
+      </section>
+
+      <section id="view-flash" class="view hidden">
+        <div class="progress-rail"><i id="flash-progress"></i></div>
+        <div class="meta-row"><span id="flash-meta"></span><span>тап по карточке = переворот</span></div>
+        <div id="flash-body"></div>
+      </section>
+
+      <section id="view-type" class="view hidden">
+        <div class="progress-rail"><i id="type-progress"></i></div>
+        <div class="meta-row"><span id="type-meta"></span><span>Enter = проверить / дальше</span></div>
+        <div id="type-body"></div>
+      </section>
+
+      <section id="view-defs" class="view hidden">
+        <div class="progress-rail"><i id="defs-progress"></i></div>
+        <div class="meta-row"><span id="defs-meta"></span><span>формулировка как в PDF</span></div>
+        <div id="defs-body"></div>
+      </section>
+
+      <section id="view-quiz" class="view hidden">
+        <div class="progress-rail"><i id="quiz-progress"></i></div>
+        <div class="meta-row"><span id="quiz-meta"></span><span>30 вопросов</span></div>
+        <div id="quiz-body"></div>
+      </section>
+
+      <section id="view-stress" class="view hidden">
+        <div class="progress-rail"><i id="stress-progress"></i></div>
+        <div class="meta-row"><span id="stress-meta"></span><span>British pronunciation</span></div>
+        <div id="stress-body"></div>
+      </section>
+
+      <section id="view-exam" class="view hidden">
+        <div id="exam-body"></div>
+      </section>
+
+      <section id="view-weak" class="view hidden">
+        <div id="weak-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
