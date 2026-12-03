@@ -125,15 +125,23 @@
   function setMode(mode) {
     state.mode = mode;
     $$(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-    $$(".view").forEach((v) => v.classList.toggle("hidden", v.id !== `view-${mode}`));
-    if (mode === "flash") startFlash();
-    if (mode === "type") startType();
-    if (mode === "defs") startDefs();
-    if (mode === "quiz") startQuiz();
-    if (mode === "stress") startStress();
-    if (mode === "exam") startExam();
-    if (mode === "weak") renderWeak();
-    if (mode === "home") renderHome();
+    $$(".view").forEach((v) => v.classList.toggle("hidden", v.id !== ("view-" + mode)));
+    try {
+      if (mode === "flash") startFlash();
+      else if (mode === "type") startType();
+      else if (mode === "defs") startDefs();
+      else if (mode === "quiz") startQuiz();
+      else if (mode === "stress") startStress();
+      else if (mode === "exam") startExam();
+      else if (mode === "weak") renderWeak();
+      else if (mode === "home") renderHome();
+    } catch (err) {
+      console.error("KM2 mode error", mode, err);
+      const panel = document.getElementById("view-" + mode) || $(".panel");
+      if (panel) {
+        panel.innerHTML = '<div class="empty">Ошибка режима «' + mode + '»: ' + err.message + "</div>";
+      }
+    }
   }
 
   function renderStats() {
@@ -154,30 +162,40 @@
   }
 
   function renderHome() {
+    const root = document.getElementById("home-summary");
+    if (!root) return;
     const weakCount = Object.keys(state.progress.terms).filter((k) => weakness(k) > 0).length
       + Object.keys(state.progress.defs).filter((k) => weakness(k, "defs") > 0).length;
-    $("#home-summary").innerHTML = `
-      <div class="home-card">
-        <h3>Формат КМ 2</h3>
-        <p>8 предложений RU→EN + 4 определения на английском. Эталон: Cambridge / Oxford. Считают и ударение.</p>
-        <button class="btn accent" data-go="exam">Симулятор КР</button>
-      </div>
-      <div class="home-card">
-        <h3>Сегодняшний фокус</h3>
-        <p>${weakCount ? `У тебя ${weakCount} слабых единиц — начни с них.` : "Слабых мест пока нет. Пройди карточки, потом симулятор."}</p>
-        <button class="btn" data-go="${weakCount ? "weak" : "flash"}">${weakCount ? "Слабые места" : "Карточки"}</button>
-      </div>
-      <div class="home-card">
-        <h3>Письменный перевод</h3>
-        <p>Печатай английский термин по-русски. Ближе всего к реальной КР.</p>
-        <button class="btn secondary" data-go="type">Тренировать</button>
-      </div>
-      <div class="home-card">
-        <h3>Определения</h3>
-        <p>${DATA.definitions.length} определений из курса. Учи формулировку, не своими словами.</p>
-        <button class="btn secondary" data-go="defs">Определения</button>
-      </div>`;
-    $$("#home-summary [data-go]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.go)));
+    const focusText = weakCount
+      ? ("У тебя " + weakCount + " слабых единиц — начни с них.")
+      : "Слабых мест пока нет. Пройди карточки, потом симулятор.";
+    const focusMode = weakCount ? "weak" : "flash";
+    const focusLabel = weakCount ? "Слабые места" : "Карточки";
+    root.innerHTML = [
+      '<div class="home-card">',
+      "<h3>Формат КМ 2</h3>",
+      "<p>8 предложений RU→EN + 4 определения на английском. Эталон: Cambridge / Oxford. Считают и ударение.</p>",
+      '<button class="btn accent" data-go="exam">Симулятор КР</button>',
+      "</div>",
+      '<div class="home-card">',
+      "<h3>Сегодняшний фокус</h3>",
+      "<p>" + focusText + "</p>",
+      '<button class="btn" data-go="' + focusMode + '">' + focusLabel + "</button>",
+      "</div>",
+      '<div class="home-card">',
+      "<h3>Письменный перевод</h3>",
+      "<p>Печатай английский термин по-русски. Ближе всего к реальной КР.</p>",
+      '<button class="btn secondary" data-go="type">Тренировать</button>',
+      "</div>",
+      '<div class="home-card">',
+      "<h3>Определения</h3>",
+      "<p>" + DATA.definitions.length + " определений из курса. Учи формулировку, не своими словами.</p>",
+      '<button class="btn secondary" data-go="defs">Определения</button>',
+      "</div>"
+    ].join("");
+    root.querySelectorAll("[data-go]").forEach((b) => {
+      b.addEventListener("click", () => setMode(b.dataset.go));
+    });
   }
 
   /* FLASH */
