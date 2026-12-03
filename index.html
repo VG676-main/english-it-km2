@@ -44,7 +44,28 @@
 
     <main class="panel">
       <section id="view-home" class="view">
-        <div class="home-grid" id="home-summary"></div>
+        <div class="home-grid" id="home-summary">
+          <div class="home-card">
+            <h3>Формат КМ 2</h3>
+            <p>8 предложений RU→EN + 4 определения на английском. Эталон: Cambridge / Oxford. Считают и ударение.</p>
+            <button class="btn accent" data-go="exam">Симулятор КР</button>
+          </div>
+          <div class="home-card">
+            <h3>Сегодняшний фокус</h3>
+            <p id="home-focus-text">Слабых мест пока нет. Пройди карточки, потом симулятор.</p>
+            <button class="btn" data-go="flash" id="home-focus-btn">Карточки</button>
+          </div>
+          <div class="home-card">
+            <h3>Письменный перевод</h3>
+            <p>Печатай английский термин по-русски. Ближе всего к реальной КР.</p>
+            <button class="btn secondary" data-go="type">Тренировать</button>
+          </div>
+          <div class="home-card">
+            <h3>Определения</h3>
+            <p><span id="home-def-count">120+</span> определений из курса. Учи формулировку, не своими словами.</p>
+            <button class="btn secondary" data-go="defs">Определения</button>
+          </div>
+        </div>
       </section>
 
       <section id="view-flash" class="view hidden">

@@ -162,39 +162,23 @@
   }
 
   function renderHome() {
-    const root = document.getElementById("home-summary");
-    if (!root) return;
-    const weakCount = Object.keys(state.progress.terms).filter((k) => weakness(k) > 0).length
-      + Object.keys(state.progress.defs).filter((k) => weakness(k, "defs") > 0).length;
-    const focusText = weakCount
-      ? ("У тебя " + weakCount + " слабых единиц — начни с них.")
-      : "Слабых мест пока нет. Пройди карточки, потом симулятор.";
-    const focusMode = weakCount ? "weak" : "flash";
-    const focusLabel = weakCount ? "Слабые места" : "Карточки";
-    root.innerHTML = [
-      '<div class="home-card">',
-      "<h3>Формат КМ 2</h3>",
-      "<p>8 предложений RU→EN + 4 определения на английском. Эталон: Cambridge / Oxford. Считают и ударение.</p>",
-      '<button class="btn accent" data-go="exam">Симулятор КР</button>',
-      "</div>",
-      '<div class="home-card">',
-      "<h3>Сегодняшний фокус</h3>",
-      "<p>" + focusText + "</p>",
-      '<button class="btn" data-go="' + focusMode + '">' + focusLabel + "</button>",
-      "</div>",
-      '<div class="home-card">',
-      "<h3>Письменный перевод</h3>",
-      "<p>Печатай английский термин по-русски. Ближе всего к реальной КР.</p>",
-      '<button class="btn secondary" data-go="type">Тренировать</button>',
-      "</div>",
-      '<div class="home-card">',
-      "<h3>Определения</h3>",
-      "<p>" + DATA.definitions.length + " определений из курса. Учи формулировку, не своими словами.</p>",
-      '<button class="btn secondary" data-go="defs">Определения</button>',
-      "</div>"
-    ].join("");
-    root.querySelectorAll("[data-go]").forEach((b) => {
-      b.addEventListener("click", () => setMode(b.dataset.go));
+    const weakCount = Object.keys(state.progress.terms || {}).filter((k) => weakness(k) > 0).length
+      + Object.keys(state.progress.defs || {}).filter((k) => weakness(k, "defs") > 0).length;
+    const focusText = document.getElementById("home-focus-text");
+    const focusBtn = document.getElementById("home-focus-btn");
+    const defCount = document.getElementById("home-def-count");
+    if (focusText) {
+      focusText.textContent = weakCount
+        ? ("У тебя " + weakCount + " слабых единиц — начни с них.")
+        : "Слабых мест пока нет. Пройди карточки, потом симулятор.";
+    }
+    if (focusBtn) {
+      focusBtn.dataset.go = weakCount ? "weak" : "flash";
+      focusBtn.textContent = weakCount ? "Слабые места" : "Карточки";
+    }
+    if (defCount) defCount.textContent = String(DATA.definitions.length);
+    document.querySelectorAll("#home-summary [data-go]").forEach((b) => {
+      b.onclick = () => setMode(b.dataset.go);
     });
   }
 
@@ -604,27 +588,36 @@
     };
   }
 
+  function on(el, event, fn) {
+    if (el) el.addEventListener(event, fn);
+  }
+
   function bind() {
-    $$(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
-    $("#go-stress").addEventListener("click", () => setMode("stress"));
-    $("#go-weak").addEventListener("click", () => setMode("weak"));
-    $("#cat-filter").addEventListener("change", (e) => {
+    $$(".mode-btn").forEach((b) => on(b, "click", () => setMode(b.dataset.mode)));
+    on($("#go-stress"), "click", () => setMode("stress"));
+    on($("#go-weak"), "click", () => setMode("weak"));
+    on($("#cat-filter"), "change", (e) => {
       state.cat = e.target.value;
       if (["flash", "type", "defs", "quiz", "stress"].includes(state.mode)) setMode(state.mode);
     });
-    $("#weak-only").addEventListener("click", () => {
+    on($("#weak-only"), "click", () => {
       state.weakOnly = !state.weakOnly;
       $("#weak-only").classList.toggle("on", state.weakOnly);
       if (["flash", "type", "defs", "quiz", "stress"].includes(state.mode)) setMode(state.mode);
     });
-    $("#shuffle-btn").addEventListener("click", () => {
+    on($("#shuffle-btn"), "click", () => {
       if (["flash", "type", "defs", "quiz", "stress", "exam"].includes(state.mode)) setMode(state.mode);
     });
     if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
   }
 
-  fillCategories();
-  bind();
-  renderStats();
-  setMode("home");
+  try {
+    fillCategories();
+    bind();
+    renderStats();
+    setMode("home");
+  } catch (err) {
+    console.error("KM2 init failed", err);
+    renderHome();
+  }
 })();
