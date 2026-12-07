@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Школа VG676</title>
+  <meta name="description" content="Личная шахматная школа: дебюты, зевоки и проверка хода перед тем, как сходить." />
+  <meta name="theme-color" content="#12110f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <strong>Школа VG676</strong>
+        <span>дебюты, зевоки, привычка перед ходом</span>
+      </div>
+      <p class="lede">К рокировке фигуры уже вышли. Доска говорит, если ход что-то отдаёт.</p>
+    </header>
+    <div class="shell">
+      <nav class="nav" aria-label="Разделы">
+        <button type="button" data-nav="today">Сегодня</button>
+        <button type="button" data-nav="scheme">Схема</button>
+        <button type="button" data-nav="train">Тренер</button>
+        <button type="button" data-nav="tasks">Задачи</button>
+        <button type="button" data-nav="habit">Привычка</button>
+        <button type="button" data-nav="games">Мои партии</button>
+      </nav>
+      <main id="stage"></main>
+    </div>
+    <p class="credit">Фигуры: Cburnett, CC BY-SA 3.0. Ходы проверяет chess.js.</p>
+  </div>
+  <script src="vendor/chess.min.js"></script>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="pieces.js"></script>
+  <script src="board.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
